@@ -134,11 +134,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const articleData = {
         "ai-music": {
-            title: "AI và tương lai sản xuất âm nhạc",
+            title: "AI và tương lai sản xuất nội dung số",
             category: "Công nghệ",
             image: "images/AI-tuonglaiamnhac.jpg",
-            summary: "Nền tảng AI giúp tạo giai điệu, phân tích xu hướng và đề xuất nội dung cho ngành giải trí.",
-            detail: "Các công cụ AI hiện nay không chỉ hỗ trợ sản xuất âm nhạc mà còn phân tích hành vi người nghe, tối ưu hoá playlist và đề xuất sáng tạo cho nhạc sĩ. Ứng dụng này phù hợp với các hãng thu âm, streamer và nền tảng tin tức giải trí.",
+            summary: "AI hỗ trợ tự động hoá nội dung, phân tích xu hướng và đề xuất sáng tạo cho báo chí kỹ thuật số.",
+            detail: "Các công cụ AI hiện nay không chỉ giúp tối ưu hoá quy trình biên tập mà còn phân tích dữ liệu người đọc, đề xuất chủ đề và tăng tốc sản xuất nội dung cho nền tảng tin tức công nghệ.",
             related: ["smartphone-review", "mobile-studio", "cloud-gaming"]
         },
         "smartphone-review": {
@@ -150,11 +150,11 @@ document.addEventListener('DOMContentLoaded', () => {
             related: ["ai-music", "wireless-headphones", "seo-trends"]
         },
         "streaming-event": {
-            title: "Livestream âm nhạc kết hợp công nghệ",
+            title: "Livestream sự kiện công nghệ",
             category: "Sự kiện",
             image: "images/streaming-event.jpg",
-            summary: "Sự kiện trực tuyến với trải nghiệm tương tác đa nền tảng dành cho người yêu âm nhạc.",
-            detail: "Chuỗi livestream dùng camera 4K, âm thanh Spatial Audio và bình luận tương tác thời gian thực, mở rộng lựa chọn xem trên di động và desktop.",
+            summary: "Sự kiện trực tuyến với trải nghiệm tương tác đa nền tảng dành cho người quan tâm công nghệ.",
+            detail: "Chuỗi livestream sử dụng camera 4K, nội dung kỹ thuật số và bình luận tương tác thời gian thực, mở rộng lựa chọn xem trên di động và desktop.",
             related: ["cloud-gaming", "mobile-studio", "data-security"]
         },
         "wireless-headphones": {
@@ -174,11 +174,11 @@ document.addEventListener('DOMContentLoaded', () => {
             related: ["streaming-event", "smartphone-review", "data-security"]
         },
         "mobile-studio": {
-            title: "Studio di động: Micro và phần mềm sáng tác",
-            category: "Âm nhạc",
+            title: "Studio di động cho sáng tạo nội dung",
+            category: "Công nghệ",
             image: "images/mobile-studio.jpg",
-            summary: "Bộ công cụ thu âm và chỉnh sửa nhạc gọn nhẹ cho nhà sáng tạo trên đường đi.",
-            detail: "Micro cầm tay, tai nghe, ứng dụng DAW và phần mềm chỉnh sửa giúp bạn sản xuất bài hát ngay khi cảm hứng đến, từ phòng thu di động đến studio cá nhân.",
+            summary: "Bộ công cụ di động giúp người sáng tạo sản xuất podcast, video và nội dung kỹ thuật số mọi lúc.",
+            detail: "Micro cầm tay, tai nghe và phần mềm chỉnh sửa giúp bạn tạo nội dung số thuận tiện khi di chuyển, phù hợp cho creator và phóng viên công nghệ.",
             related: ["wireless-headphones", "ai-music", "seo-trends"]
         },
         "seo-trends": {
