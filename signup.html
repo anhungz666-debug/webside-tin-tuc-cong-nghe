@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký - TN Tin tức Công nghệ & Giải trí</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="top-header">
+      <div class="logo-nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">TN</span>
+          <span class="brand-text">Tin tức Công nghệ & Giải trí</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-container">
+      <div class="auth-box">
+        <div class="auth-header">
+          <h1>Tạo tài khoản mới</h1>
+          <p>Đăng ký để truy cập tất cả tính năng của TN</p>
+        </div>
+
+        <form id="signupForm" class="auth-form">
+          <!-- Basic Information Section -->
+          <div class="form-section">
+            <h3 class="section-title">Thông tin cơ bản</h3>
+            
+            <div class="form-group">
+              <label for="signupFullName">Họ tên: <span class="required">*</span></label>
+              <input type="text" id="signupFullName" required placeholder="Nguyễn Văn A">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="signupUsername">Tên đăng nhập: <span class="required">*</span></label>
+                <input type="text" id="signupUsername" required placeholder="username123">
+                <small class="hint">3-20 ký tự, chữ, số, gạch dưới</small>
+              </div>
+
+              <div class="form-group">
+                <label for="signupPhone">Số điện thoại: <span class="required">*</span></label>
+                <input type="tel" id="signupPhone" required placeholder="0987654321">
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Section -->
+          <div class="form-section">
+            <h3 class="section-title">Liên hệ</h3>
+            
+            <div class="form-group">
+              <label for="signupEmail">Email: <span class="required">*</span></label>
+              <input type="email" id="signupEmail" required placeholder="email@example.com">
+            </div>
+          </div>
+
+          <!-- Security Section -->
+          <div class="form-section">
+            <h3 class="section-title">Bảo mật</h3>
+            
+            <div class="form-group">
+              <label for="signupPassword">Mật khẩu: <span class="required">*</span></label>
+              <input type="password" id="signupPassword" required placeholder="Nhập mật khẩu mạnh">
+              <div class="password-strength">
+                <div class="strength-bar">
+                  <div class="strength-fill" id="passwordStrengthFill"></div>
+                </div>
+                <span class="strength-text" id="passwordStrengthText">Chưa đủ mạnh</span>
+              </div>
+              <small class="hint">Tối thiểu 6 ký tự, nên có chữ hoa, số và ký tự đặc biệt</small>
+            </div>
+
+            <div class="form-group">
+              <label for="signupConfirmPassword">Xác nhận mật khẩu: <span class="required">*</span></label>
+              <input type="password" id="signupConfirmPassword" required placeholder="Nhập lại mật khẩu">
+            </div>
+          </div>
+
+          <!-- Agreements Section -->
+          <div class="form-section">
+            <div class="checkbox-group">
+              <input type="checkbox" id="signupTerms" required>
+              <label for="signupTerms">Tôi đồng ý với <a href="#" target="_blank">Điều khoản sử dụng</a> và <a href="#" target="_blank">Chính sách bảo mật</a> <span class="required">*</span></label>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="signupNewsletter">
+              <label for="signupNewsletter">Nhận bản tin về tin tức và cập nhật mới nhất</label>
+            </div>
+          </div>
+
+          <button type="submit" class="auth-submit-btn">Tạo tài khoản</button>
+          <p class="form-switch">Đã có tài khoản? <a href="login.html">Đăng nhập tại đây</a></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contact">
+    <div>
+      <h2>Liên hệ</h2>
+      <p>Email: tinhnguyenvt123456@gmail.com</p>
+      <p>Điện thoại: 0965160227</p>
+    </div>
+    <p class="copyright">© 2026 TN - Tin tức Công nghệ & Giải trí</p>
+  </footer>
+
+  <script src="auth.js"></script>
+</body>
+</html>

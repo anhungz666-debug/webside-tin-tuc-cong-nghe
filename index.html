@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TN - Tin tức Công nghệ & Âm nhạc</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="top-header">
+      <div class="logo-nav">
+        <a class="brand" href="#">
+          <span class="brand-mark">TN</span>
+          <span class="brand-text">Tin tức Công nghệ & Giải trí</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Mở menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="header-controls">
+        <form class="search-form" id="searchForm" novalidate>
+          <input type="search" id="searchInput" name="search" placeholder="Tìm bài viết..." />
+          <button type="submit">Tìm</button>
+        </form>
+
+        <div class="auth-buttons">
+          <button class="auth-btn" id="signupBtn">Đăng ký</button>
+          <button class="auth-btn login-btn" id="loginBtn">Đăng nhập</button>
+          <div class="user-status" id="userStatus" style="display: none;">
+            <span id="userName"></span>
+            <button class="logout-btn" id="logoutBtn">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-filter-row" id="navFilterRow">
+      <nav class="main-nav" id="mainNav">
+        <a href="#home" class="nav-filter" data-filter="all">Trang chủ</a>
+        <button class="filter-btn active" data-filter="all">Tất cả</button>
+        <a href="#tech" class="nav-filter" data-filter="tech">Công nghệ</a>
+        <button class="filter-btn" data-filter="review">Review</button>
+        <a href="#music" class="nav-filter" data-filter="music">Âm nhạc</a>
+        <button class="filter-btn" data-filter="event">Sự kiện</button>
+        <button class="filter-btn" data-filter="guide">Hướng dẫn</button>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <!-- Slideshow chính -->
+      <div class="slider-container">
+        <div class="slider-track" id="slider-track">
+          <!-- Slide 1 -->
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="Tech News 1">
+            <div class="slide-caption">
+              <span class="tag">Xu hướng 2026</span>
+              <h2>Trí tuệ nhân tạo thay đổi hạ tầng IT toàn cầu</h2>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Tech News 2">
+            <div class="slide-caption">
+              <span class="tag">Lập trình</span>
+              <h2>Kỷ nguyên mới của Web Development với WebGPU</h2>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80" alt="Music News">
+            <div class="slide-caption">
+              <span class="tag">Âm nhạc</span>
+              <h2>Công nghệ Spatial Audio trong sản xuất âm nhạc trực tuyến</h2>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Nút điều hướng -->
+        <button class="slider-btn prev" id="prevBtn">❮</button>
+        <button class="slider-btn next" id="nextBtn">❯</button>
+        
+        <!-- Chỉ số (Dots) -->
+        <div class="slider-dots" id="slider-dots"></div>
+      </div>
+
+      <!-- Cột bên cạnh (Newsletter hoặc Tin vắn) -->
+      <aside class="newsletter-card">
+        <h2>Bản tin mới nhất</h2>
+        <p>Nhận thông tin công nghệ mới nhất nhanh nhất. Đăng ký <a href="#subscribe">tại đây</a>.</p>
+      </aside>
+    </section>
+
+    <section class="articles-section">
+      <div class="section-anchor-wrap">
+        <div id="tech" class="section-anchor"></div>
+      </div>
+      
+      <div class="article-grid" id="articleGrid">
+        <article class="news-card" data-category="tech" data-id="ai-music" tabindex="0">
+          <span class="tag">Công nghệ</span>
+          <img class="card-image" src="images/AI-tuonglaiamnhac.jpg" alt="Ảnh AI và tương lai sản xuất âm nhạc">
+          <h3>AI và tương lai sản xuất âm nhạc</h3>
+          <p>Nền tảng AI giúp tạo giai điệu, phân tích xu hướng và đề xuất nội dung cho ngành giải trí.</p>
+        </article>
+
+        <article class="news-card" data-category="review" data-id="smartphone-review" tabindex="0">
+          <span class="tag">Review</span>
+          <img class="card-image" src="images/Reviewsmarphone.jpg" alt="Ảnh review smartphone mới">
+          <h3>Smartphone mới: Thử nghiệm hiệu năng</h3>
+          <p>Hiệu năng, pin và camera được đánh giá chi tiết để giúp bạn chọn thiết bị phù hợp cho công việc và giải trí.</p>
+        </article>
+
+        <article class="news-card" data-category="event" data-id="streaming-event" tabindex="0">
+          <span class="tag">Sự kiện</span>
+          <img class="card-image" src="images/streaming-event.jpg" alt="Ảnh livestream âm nhạc kết hợp công nghệ">
+          <h3>Livestream âm nhạc kết hợp công nghệ</h3>
+          <p>Sự kiện trực tuyến với trải nghiệm đa nền tảng, tương tác người xem và thiết bị phát sóng chuyên nghiệp.</p>
+        </article>
+
+        <article class="news-card" data-category="guide" data-id="wireless-headphones" tabindex="0">
+          <span class="tag">Hướng dẫn</span>
+          <img class="card-image" src="images/wireless-headphones.jpg" alt="Ảnh tai nghe không dây phù hợp">
+          <h3>Chọn tai nghe không dây phù hợp</h3>
+          <p>So sánh chất lượng âm thanh, khả năng chống ồn và pin để chọn phụ kiện phù hợp với nhu cầu nghe nhạc và học tập.</p>
+        </article>
+
+        <article class="news-card" data-category="tech" data-id="cloud-gaming" tabindex="0">
+          <span class="tag">Công nghệ</span>
+          <img class="card-image" src="images/cloud-gaming.jpg" alt="Ảnh cloud gaming">
+          <h3>Cloud gaming: Trải nghiệm chơi game mọi lúc</h3>
+          <p>Các dịch vụ game đám mây đang thay đổi cách tiếp cận giải trí, giảm thời gian tải và tối ưu chi phí phần cứng.</p>
+        </article>
+
+        <article class="news-card" data-category="music" data-id="mobile-studio" tabindex="0">
+          <span class="tag">Âm nhạc</span>
+          <img class="card-image" src="images/mobile-studio.jpg" alt="Ảnh studio di động và micro sáng tác">
+          <h3>Studio di động: Micro và phần mềm sáng tác</h3>
+          <p>Chuẩn bị bộ công cụ thu âm, chỉnh sửa và xuất bản nhạc ngay trên điện thoại hoặc máy tính xách tay.</p>
+        </article>
+
+        <article class="news-card" data-category="guide" data-id="seo-trends" tabindex="0">
+          <span class="tag">Hướng dẫn</span>
+          <img class="card-image" src="images/seo-trends.jpg" alt="Ảnh SEO cho website tin tức năm 2026">
+          <h3>SEO cho website tin tức năm 2026</h3>
+          <p>Chiến lược nội dung, tiêu đề và cấu trúc bài viết giúp tin tức tiếp cận đúng đối tượng nhanh hơn.</p>
+        </article>
+
+        <article class="news-card" data-category="tech" data-id="data-security" tabindex="0">
+          <span class="tag">Công nghệ</span>
+          <img class="card-image" src="images/data-security.jpg" alt="Ảnh bảo mật dữ liệu người dùng">
+          <h3>Bảo mật dữ liệu người dùng trong mạng xã hội</h3>
+          <p>Giải pháp bảo mật và quyền riêng tư khi sử dụng ứng dụng, đồng thời quản lý quyền truy cập dữ liệu hiệu quả.</p>
+        </article>
+
+        <article class="news-card" data-category="product" data-id="wireless-headphones" tabindex="0">
+          <span class="tag">Sản phẩm</span>
+          <img class="card-image" src="images/wireless-headphones.jpg" alt="Ảnh tai nghe ANC cho streamer">
+          <h3>Tai nghe ANC cho streamer</h3>
+          <p>Khử ồn chủ động, micro rõ giọng và hỗ trợ kết nối đa nền tảng để ghi âm, livestream chất lượng.</p>
+        </article>
+
+        <article class="news-card" data-category="product" data-id="cloud-gaming" tabindex="0">
+          <span class="tag">Dịch vụ</span>
+          <img class="card-image" src="images/cloud-gaming.jpg" alt="Ảnh dịch vụ cloud gaming">
+          <h3>Trải nghiệm Cloud Gaming</h3>
+          <p>Hệ thống game trực tuyến cho phép chơi trên nhiều thiết bị mà không cần cấu hình mạnh.</p>
+        </article>
+
+        <article class="news-card" data-category="product" data-id="mobile-studio" tabindex="0">
+          <span class="tag">Thiết bị</span>
+          <img class="card-image" src="images/mobile-studio.jpg" alt="Ảnh studio di động cầm tay">
+          <h3>Studio di động cầm tay</h3>
+          <p>Bộ công cụ thu âm và mix nhạc gọn nhẹ, lý tưởng cho nhà sản xuất nội dung và nhạc sĩ độc lập.</p>
+        </article>
+
+        <article class="news-card" data-category="product" data-id="seo-trends" tabindex="0">
+          <span class="tag">Xu hướng</span>
+          <img class="card-image" src="images/seo-trends.jpg" alt="Ảnh giải pháp SEO thông minh">
+          <h3>Giải pháp SEO thông minh</h3>
+          <p>Cập nhật chiến lược tối ưu tiêu đề, meta và mạng xã hội cho trang tin tức hiện đại.</p>
+        </article>
+      </div>
+
+      <div class="load-more-container" style="text-align: center; margin-top: 32px;">
+        <div class="loader" id="loader" style="display: none;">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <div id="music" class="section-anchor"></div>
+    </section>
+
+    <!-- Modal popup -->
+    <div id="newsModal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+    <!-- Auth modal (signup / login) -->
+    <div id="authModal" class="modal auth-modal" style="display:none;">
+      <div class="modal-content">
+        <span class="modal-close auth-close">&times;</span>
+        <div class="modal-body auth-body">
+          <form id="authSignupForm" class="auth-form">
+            <h2>Đăng ký tài khoản</h2>
+            <input type="email" id="regEmail" placeholder="Email" required />
+            <input type="password" id="regPassword" placeholder="Mật khẩu (>=6 ký tự)" required />
+            <button type="submit" class="primary">Tạo tài khoản</button>
+            <p class="muted">Đã có tài khoản? <a href="#" id="switchToLogin">Đăng nhập</a></p>
+          </form>
+
+          <form id="authLoginForm" class="auth-form" style="display:none;">
+            <h2>Đăng nhập</h2>
+            <input type="email" id="loginEmail" placeholder="Email" required />
+            <input type="password" id="loginPassword" placeholder="Mật khẩu" required />
+            <button type="submit" class="primary">Đăng nhập</button>
+            <p class="muted">Chưa có tài khoản? <a href="#" id="switchToSignup">Đăng ký</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contact">
+    <div>
+      <h2>Liên hệ</h2>
+      <p>Email: tinhnguyenvt123456@gmail.com</p>
+      <p>Điện thoại: 0965160227</p>
+    </div>
+    <p class="copyright">© 2026 TN - Tin tức Công nghệ & Giải trí</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
